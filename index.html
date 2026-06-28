@@ -246,6 +246,41 @@
       line-height: 1.4;
     }
 
+    .current-team {
+      margin: 0 18px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.4px;
+    }
+    .current-team.blazers {
+      background: rgba(224,58,62,0.12);
+      border: 1px solid rgba(224,58,62,0.3);
+      color: var(--red);
+    }
+    .current-team.other {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.7);
+    }
+    .current-team.retired {
+      background: rgba(107,114,128,0.15);
+      border: 1px solid rgba(107,114,128,0.25);
+      color: var(--gray-500);
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.blazers { background: var(--red); }
+    .dot.other   { background: rgba(255,255,255,0.5); }
+    .dot.retired { background: var(--gray-500); }
+
     /* ── No results ── */
     .empty {
       grid-column: 1/-1;
@@ -327,372 +362,290 @@ const PLAYERS = [
   // ── 2010s ERA ──
   {
     name: "Brandon Roy",
-    jersey: "7",
-    pos: "SG",
-    years: "2006–2011",
-    start: 2006, end: 2011,
+    jersey: "7", pos: "SG", years: "2006–2011", start: 2006, end: 2011,
     ppg: 19.2, apg: 4.5, rpg: 4.3, spg: 0.9, bpg: 0.3, fgp: 46.5, tpp: 34.0,
+    currentTeam: "Retired",
     note: "Three-time All-Star; career cut short by knee injuries. One of the most beloved Blazers of the era."
   },
   {
     name: "LaMarcus Aldridge",
-    jersey: "12",
-    pos: "PF/C",
-    years: "2006–2015",
-    start: 2006, end: 2015,
+    jersey: "12", pos: "PF/C", years: "2006–2015", start: 2006, end: 2015,
     ppg: 19.2, apg: 2.1, rpg: 8.4, spg: 0.7, bpg: 1.5, fgp: 50.3, tpp: 27.6,
+    currentTeam: "Retired",
     note: "Seven-time All-Star across his career. Portland's cornerstone for nearly a decade."
   },
   {
     name: "Nicolas Batum",
-    jersey: "88",
-    pos: "SF/SG",
-    years: "2008–2015",
-    start: 2008, end: 2015,
+    jersey: "88", pos: "SF/SG", years: "2008–2015", start: 2008, end: 2015,
     ppg: 11.5, apg: 3.3, rpg: 4.5, spg: 1.2, bpg: 0.7, fgp: 44.1, tpp: 36.2,
-    note: "Versatile French wing known for elite passing and defense."
+    currentTeam: "Retired",
+    note: "Versatile French wing known for elite passing and defense. Played with Charlotte and the Clippers after Portland."
   },
   {
     name: "Wesley Matthews",
-    jersey: "2",
-    pos: "SG",
-    years: "2010–2015",
-    start: 2010, end: 2015,
+    jersey: "2", pos: "SG", years: "2010–2015", start: 2010, end: 2015,
     ppg: 14.6, apg: 1.9, rpg: 3.2, spg: 1.3, bpg: 0.3, fgp: 43.8, tpp: 38.4,
+    currentTeam: "Retired",
     note: "Undrafted and became a fan favorite. Tore his Achilles in March 2015 as a Blazer."
   },
   {
     name: "Andre Miller",
-    jersey: "24",
-    pos: "PG",
-    years: "2009–2013",
-    start: 2009, end: 2013,
+    jersey: "24", pos: "PG", years: "2009–2013", start: 2009, end: 2013,
     ppg: 10.7, apg: 7.1, rpg: 3.5, spg: 1.0, bpg: 0.1, fgp: 48.7, tpp: 27.0,
+    currentTeam: "Retired",
     note: "Veteran floor general who stabilized Portland's backcourt."
   },
   {
     name: "Robin Lopez",
-    jersey: "42",
-    pos: "C",
-    years: "2010–2013",
-    start: 2010, end: 2013,
+    jersey: "42", pos: "C", years: "2010–2013", start: 2010, end: 2013,
     ppg: 8.6, apg: 0.5, rpg: 6.4, spg: 0.5, bpg: 1.7, fgp: 54.2, tpp: 0.0,
+    currentTeam: "Retired",
     note: "Stout interior defender with an entertaining personality."
   },
   {
     name: "J.J. Hickson",
-    jersey: "21",
-    pos: "PF",
-    years: "2012–2014",
-    start: 2012, end: 2014,
+    jersey: "21", pos: "PF", years: "2012–2014", start: 2012, end: 2014,
     ppg: 11.2, apg: 1.1, rpg: 9.8, spg: 0.5, bpg: 0.6, fgp: 55.3, tpp: 0.0,
+    currentTeam: "Retired",
     note: "Led the NBA in offensive rebounds in 2012–13 season."
   },
   {
     name: "Damian Lillard",
-    jersey: "0",
-    pos: "PG",
-    years: "2012–2023",
-    start: 2012, end: 2023,
+    jersey: "0", pos: "PG", years: "2012–2023", start: 2012, end: 2023,
     ppg: 24.5, apg: 6.8, rpg: 4.1, spg: 0.9, bpg: 0.3, fgp: 44.2, tpp: 37.0,
-    note: "6× All-Star, Rookie of the Year, and Portland's all-time leading scorer. Iconic 'Dame Time' moments. #4 jersey retired."
+    currentTeam: "Milwaukee Bucks",
+    note: "6× All-Star, Rookie of the Year, and Portland's all-time leading scorer. Iconic 'Dame Time' moments. #0 jersey retired by Portland."
   },
   {
     name: "CJ McCollum",
-    jersey: "3",
-    pos: "SG",
-    years: "2013–2022",
-    start: 2013, end: 2022,
+    jersey: "3", pos: "SG", years: "2013–2022", start: 2013, end: 2022,
     ppg: 18.5, apg: 3.5, rpg: 3.5, spg: 0.9, bpg: 0.4, fgp: 46.3, tpp: 39.3,
+    currentTeam: "New Orleans Pelicans",
     note: "MIP Award 2015–16. Lillard's dynamic backcourt partner for nearly a decade."
   },
   {
     name: "Meyers Leonard",
-    jersey: "11",
-    pos: "C/PF",
-    years: "2012–2018",
-    start: 2012, end: 2018,
+    jersey: "11", pos: "C/PF", years: "2012–2018", start: 2012, end: 2018,
     ppg: 6.7, apg: 0.8, rpg: 4.6, spg: 0.3, bpg: 0.7, fgp: 50.7, tpp: 39.5,
-    note: "Stretch big who developed a reliable three-point shot."
+    currentTeam: "Retired",
+    note: "Stretch big who developed a reliable three-point shot during his time in Portland."
   },
   {
     name: "Thomas Robinson",
-    jersey: "41",
-    pos: "PF",
-    years: "2013–2014",
-    start: 2013, end: 2014,
+    jersey: "41", pos: "PF", years: "2013–2014", start: 2013, end: 2014,
     ppg: 5.3, apg: 0.4, rpg: 5.1, spg: 0.3, bpg: 0.4, fgp: 48.0, tpp: 0.0,
+    currentTeam: "Retired",
     note: "5th overall pick who had a short stint in Portland."
   },
   {
     name: "Mo Williams",
-    jersey: "25",
-    pos: "PG",
-    years: "2013–2015",
-    start: 2013, end: 2015,
+    jersey: "25", pos: "PG", years: "2013–2015", start: 2013, end: 2015,
     ppg: 9.5, apg: 4.7, rpg: 2.1, spg: 0.7, bpg: 0.1, fgp: 42.5, tpp: 36.1,
+    currentTeam: "Retired",
     note: "Veteran backup PG who provided scoring punch off the bench."
   },
   {
     name: "Al-Farouq Aminu",
-    jersey: "8",
-    pos: "SF/PF",
-    years: "2015–2019",
-    start: 2015, end: 2019,
+    jersey: "8", pos: "SF/PF", years: "2015–2019", start: 2015, end: 2019,
     ppg: 8.5, apg: 1.8, rpg: 6.7, spg: 1.1, bpg: 0.7, fgp: 40.4, tpp: 34.8,
+    currentTeam: "Retired",
     note: "Key defensive piece on Portland's deep playoff runs. Hit a huge corner three in the 2019 playoffs."
   },
   {
     name: "Mason Plumlee",
-    jersey: "24",
-    pos: "C",
-    years: "2015–2017",
-    start: 2015, end: 2017,
+    jersey: "24", pos: "C", years: "2015–2017", start: 2015, end: 2017,
     ppg: 9.1, apg: 2.8, rpg: 7.6, spg: 0.6, bpg: 1.0, fgp: 61.0, tpp: 0.0,
+    currentTeam: "Retired",
     note: "Athletic center acquired from Brooklyn. Excellent lob target."
   },
   {
     name: "Evan Turner",
-    jersey: "1",
-    pos: "SF/SG",
-    years: "2016–2019",
-    start: 2016, end: 2019,
+    jersey: "1", pos: "SF/SG", years: "2016–2019", start: 2016, end: 2019,
     ppg: 7.8, apg: 3.3, rpg: 3.7, spg: 0.9, bpg: 0.3, fgp: 47.0, tpp: 23.0,
+    currentTeam: "Retired",
     note: "Versatile wing and valued locker-room presence on the Lillard teams."
   },
   {
     name: "Ed Davis",
-    jersey: "17",
-    pos: "C/PF",
-    years: "2016–2019",
-    start: 2016, end: 2019,
+    jersey: "17", pos: "C/PF", years: "2016–2019", start: 2016, end: 2019,
     ppg: 7.3, apg: 0.7, rpg: 8.2, spg: 0.5, bpg: 0.8, fgp: 59.3, tpp: 0.0,
+    currentTeam: "Retired",
     note: "Elite offensive rebounder and hustle player off the bench."
   },
   {
     name: "Jusuf Nurkic",
-    jersey: "27",
-    pos: "C",
-    years: "2017–present",
-    start: 2017, end: 2026,
+    jersey: "27", pos: "C", years: "2017–present", start: 2017, end: 2026,
     ppg: 14.1, apg: 2.9, rpg: 10.0, spg: 0.8, bpg: 1.4, fgp: 52.6, tpp: 14.0,
+    currentTeam: null,
     note: "'The Bosnian Beast.' Double-double machine. Suffered a gruesome leg injury in 2019 but came back strong."
   },
   {
     name: "Zach Collins",
-    jersey: "33",
-    pos: "C/PF",
-    years: "2017–2021",
-    start: 2017, end: 2021,
+    jersey: "33", pos: "C/PF", years: "2017–2021", start: 2017, end: 2021,
     ppg: 7.4, apg: 1.2, rpg: 4.3, spg: 0.5, bpg: 1.3, fgp: 47.5, tpp: 37.8,
+    currentTeam: "San Antonio Spurs",
     note: "Stretch big with shot-blocking upside. Injury limited his development in Portland."
   },
   {
     name: "Seth Curry",
-    jersey: "30",
-    pos: "PG/SG",
-    years: "2017–2019",
-    start: 2017, end: 2019,
+    jersey: "30", pos: "PG/SG", years: "2017–2019", start: 2017, end: 2019,
     ppg: 9.8, apg: 2.0, rpg: 1.7, spg: 0.6, bpg: 0.1, fgp: 48.5, tpp: 44.6,
+    currentTeam: "Charlotte Hornets",
     note: "Elite marksman who shot 47% from three in 2017–18 season."
   },
   {
     name: "Rodney Hood",
-    jersey: "9",
-    pos: "SF/SG",
-    years: "2018–2020",
-    start: 2018, end: 2020,
+    jersey: "9", pos: "SF/SG", years: "2018–2020", start: 2018, end: 2020,
     ppg: 10.1, apg: 1.5, rpg: 2.4, spg: 0.5, bpg: 0.3, fgp: 46.0, tpp: 38.2,
+    currentTeam: "Retired",
     note: "Came off the bench and hit big shots in Portland's 2019 Western Conference Finals run."
   },
   {
     name: "Moe Harkless",
-    jersey: "4",
-    pos: "SF/PF",
-    years: "2015–2019",
-    start: 2015, end: 2019,
+    jersey: "4", pos: "SF/PF", years: "2015–2019", start: 2015, end: 2019,
     ppg: 7.8, apg: 1.4, rpg: 4.3, spg: 1.0, bpg: 0.7, fgp: 47.3, tpp: 32.7,
+    currentTeam: "Retired",
     note: "Versatile wing defender and valued role player for Portland."
   },
   // ── 2020s ERA ──
   {
     name: "Anfernee Simons",
-    jersey: "1",
-    pos: "PG/SG",
-    years: "2018–present",
-    start: 2018, end: 2026,
+    jersey: "1", pos: "PG/SG", years: "2018–present", start: 2018, end: 2026,
     ppg: 17.3, apg: 4.6, rpg: 2.7, spg: 0.8, bpg: 0.3, fgp: 44.7, tpp: 38.5,
+    currentTeam: null,
     note: "Portland's primary scorer and ball-handler in the post-Lillard era. Electrifying athlete."
   },
   {
     name: "Nassir Little",
-    jersey: "25",
-    pos: "SF",
-    years: "2019–present",
-    start: 2019, end: 2026,
+    jersey: "25", pos: "SF", years: "2019–present", start: 2019, end: 2026,
     ppg: 9.3, apg: 1.2, rpg: 4.6, spg: 0.8, bpg: 0.4, fgp: 48.4, tpp: 35.2,
+    currentTeam: null,
     note: "Athletic wing who showed breakout potential before injuries. Still developing."
   },
   {
     name: "Gary Trent Jr.",
-    jersey: "2",
-    pos: "SG",
-    years: "2018–2021",
-    start: 2018, end: 2021,
+    jersey: "2", pos: "SG", years: "2018–2021", start: 2018, end: 2021,
     ppg: 10.7, apg: 1.2, rpg: 2.2, spg: 1.2, bpg: 0.2, fgp: 42.5, tpp: 39.1,
-    note: "Breakout scorer who posted 23 PPG in the 2020 bubble. Traded to Toronto."
+    currentTeam: "Milwaukee Bucks",
+    note: "Breakout scorer who posted 23 PPG in the 2020 bubble. Traded to Toronto, then signed with Milwaukee."
   },
   {
     name: "Carmelo Anthony",
-    jersey: "00",
-    pos: "SF/PF",
-    years: "2019–2020",
-    start: 2019, end: 2020,
+    jersey: "00", pos: "SF/PF", years: "2019–2020", start: 2019, end: 2020,
     ppg: 15.4, apg: 1.5, rpg: 6.3, spg: 0.6, bpg: 0.4, fgp: 40.4, tpp: 33.5,
+    currentTeam: "Retired",
     note: "NBA legend who revived his career in Portland. Beloved by Rip City."
   },
   {
-    name: "Enes Kanter",
-    jersey: "11",
-    pos: "C",
-    years: "2019–2021",
-    start: 2019, end: 2021,
+    name: "Enes Kanter Freedom",
+    jersey: "11", pos: "C", years: "2019–2021", start: 2019, end: 2021,
     ppg: 12.9, apg: 1.0, rpg: 11.0, spg: 0.4, bpg: 0.5, fgp: 59.8, tpp: 0.0,
+    currentTeam: "Retired",
     note: "Prolific rebounder. Averaged a double-double with Portland in 2019–20."
   },
   {
     name: "Norman Powell",
-    jersey: "24",
-    pos: "SG/SF",
-    years: "2021",
-    start: 2021, end: 2021,
+    jersey: "24", pos: "SG/SF", years: "2021", start: 2021, end: 2021,
     ppg: 23.6, apg: 2.2, rpg: 3.8, spg: 1.5, bpg: 0.4, fgp: 50.4, tpp: 43.0,
+    currentTeam: "LA Clippers",
     note: "Caught fire in 8 games for Portland after trade from Toronto, shooting 50/43% before being moved to LAC."
   },
   {
     name: "Robert Covington",
-    jersey: "33",
-    pos: "PF/SF",
-    years: "2020–2022",
-    start: 2020, end: 2022,
+    jersey: "33", pos: "PF/SF", years: "2020–2022", start: 2020, end: 2022,
     ppg: 10.8, apg: 1.7, rpg: 6.8, spg: 1.7, bpg: 1.2, fgp: 38.5, tpp: 36.0,
+    currentTeam: "Retired",
     note: "DPOY candidate-caliber defender. Led Portland in steals and blocks."
   },
   {
     name: "Ben McLemore",
-    jersey: "23",
-    pos: "SG",
-    years: "2021–2022",
-    start: 2021, end: 2022,
+    jersey: "23", pos: "SG", years: "2021–2022", start: 2021, end: 2022,
     ppg: 7.6, apg: 0.8, rpg: 2.1, spg: 0.6, bpg: 0.2, fgp: 41.0, tpp: 38.0,
+    currentTeam: "Retired",
     note: "Veteran shooter who provided bench scoring depth."
   },
   {
     name: "Cody Zeller",
-    jersey: "18",
-    pos: "C",
-    years: "2021–2022",
-    start: 2021, end: 2022,
+    jersey: "18", pos: "C", years: "2021–2022", start: 2021, end: 2022,
     ppg: 8.8, apg: 2.0, rpg: 7.1, spg: 0.6, bpg: 0.6, fgp: 57.2, tpp: 0.0,
+    currentTeam: "Retired",
     note: "Versatile center who provided solid production on a one-year deal."
   },
   {
     name: "Josh Hart",
-    jersey: "11",
-    pos: "SG/SF",
-    years: "2021–2022",
-    start: 2021, end: 2022,
+    jersey: "11", pos: "SG/SF", years: "2021–2022", start: 2021, end: 2022,
     ppg: 10.3, apg: 3.0, rpg: 7.8, spg: 1.1, bpg: 0.5, fgp: 49.5, tpp: 30.4,
-    note: "Energy player and elite rebounder for his position. Traded to New York."
+    currentTeam: "New York Knicks",
+    note: "Energy player and elite rebounder for his position. Traded to New York where he thrived."
   },
   {
     name: "Larry Nance Jr.",
-    jersey: "22",
-    pos: "PF/C",
-    years: "2021–2023",
-    start: 2021, end: 2023,
+    jersey: "22", pos: "PF/C", years: "2021–2023", start: 2021, end: 2023,
     ppg: 8.9, apg: 2.8, rpg: 7.4, spg: 0.9, bpg: 0.9, fgp: 51.3, tpp: 32.0,
+    currentTeam: "New Orleans Pelicans",
     note: "Swiss-army knife big man, son of NBA legend Larry Nance."
   },
   {
     name: "Shaedon Sharpe",
-    jersey: "17",
-    pos: "SG/SF",
-    years: "2022–present",
-    start: 2022, end: 2026,
+    jersey: "17", pos: "SG/SF", years: "2022–present", start: 2022, end: 2026,
     ppg: 16.2, apg: 2.3, rpg: 3.8, spg: 1.0, bpg: 0.5, fgp: 46.1, tpp: 35.3,
+    currentTeam: null,
     note: "7th overall pick in 2022. Explosive athlete showing franchise-player upside."
   },
   {
     name: "Jerami Grant",
-    jersey: "9",
-    pos: "SF/PF",
-    years: "2022–present",
-    start: 2022, end: 2026,
+    jersey: "9", pos: "SF/PF", years: "2022–present", start: 2022, end: 2026,
     ppg: 20.5, apg: 2.5, rpg: 3.9, spg: 0.8, bpg: 0.8, fgp: 46.0, tpp: 33.4,
+    currentTeam: null,
     note: "Portland's veteran leader and consistent 20+ PPG scorer acquired from Miami."
   },
   {
     name: "Trendon Watford",
-    jersey: "2",
-    pos: "PF",
-    years: "2021–2023",
-    start: 2021, end: 2023,
+    jersey: "2", pos: "PF", years: "2021–2023", start: 2021, end: 2023,
     ppg: 8.5, apg: 2.9, rpg: 5.5, spg: 0.8, bpg: 0.3, fgp: 49.1, tpp: 32.5,
+    currentTeam: "Houston Rockets",
     note: "Undrafted playmaking big who became a starter for Portland."
   },
   {
     name: "Scoot Henderson",
-    jersey: "00",
-    pos: "PG",
-    years: "2023–present",
-    start: 2023, end: 2026,
+    jersey: "00", pos: "PG", years: "2023–present", start: 2023, end: 2026,
     ppg: 14.6, apg: 5.3, rpg: 3.6, spg: 0.9, bpg: 0.3, fgp: 43.2, tpp: 29.5,
+    currentTeam: null,
     note: "3rd overall pick in 2023. Dynamic playmaker and the future of Rip City."
   },
   {
     name: "Deandre Ayton",
-    jersey: "2",
-    pos: "C",
-    years: "2023–present",
-    start: 2023, end: 2026,
+    jersey: "2", pos: "C", years: "2023–present", start: 2023, end: 2026,
     ppg: 14.8, apg: 1.7, rpg: 10.1, spg: 0.6, bpg: 1.0, fgp: 56.4, tpp: 0.0,
+    currentTeam: null,
     note: "Former #1 overall pick acquired from Phoenix. Elite finisher around the rim."
   },
   {
     name: "Malcolm Brogdon",
-    jersey: "11",
-    pos: "PG/SG",
-    years: "2024–present",
-    start: 2024, end: 2026,
+    jersey: "11", pos: "PG/SG", years: "2024–present", start: 2024, end: 2026,
     ppg: 14.2, apg: 5.1, rpg: 3.8, spg: 1.0, bpg: 0.2, fgp: 46.5, tpp: 38.2,
+    currentTeam: null,
     note: "Former MIP winner providing veteran leadership to Portland's young core."
   },
   {
     name: "Matisse Thybulle",
-    jersey: "4",
-    pos: "SG/SF",
-    years: "2022–2024",
-    start: 2022, end: 2024,
+    jersey: "4", pos: "SG/SF", years: "2022–2024", start: 2022, end: 2024,
     ppg: 7.1, apg: 1.4, rpg: 3.3, spg: 1.8, bpg: 0.9, fgp: 47.3, tpp: 35.1,
+    currentTeam: "Minnesota Timberwolves",
     note: "Two-time All-Defensive Team selection. One of the league's best perimeter defenders."
   },
   {
     name: "Toumani Camara",
-    jersey: "33",
-    pos: "SF/PF",
-    years: "2023–present",
-    start: 2023, end: 2026,
+    jersey: "33", pos: "SF/PF", years: "2023–present", start: 2023, end: 2026,
     ppg: 9.7, apg: 2.2, rpg: 5.5, spg: 1.1, bpg: 0.6, fgp: 50.9, tpp: 37.8,
+    currentTeam: null,
     note: "2nd-round gem who quickly earned a starting role with his two-way play."
   },
   {
     name: "Donovan Clingan",
-    jersey: "23",
-    pos: "C",
-    years: "2024–present",
-    start: 2024, end: 2026,
+    jersey: "23", pos: "C", years: "2024–present", start: 2024, end: 2026,
     ppg: 9.4, apg: 1.4, rpg: 7.8, spg: 0.6, bpg: 2.1, fgp: 57.2, tpp: 0.0,
+    currentTeam: null,
     note: "7th overall pick 2024. Shot-blocking phenom from UConn. Among the best rim-protectors in the 2024 draft class."
   },
 ];
@@ -779,6 +732,11 @@ function render() {
           <div class="stat-lbl">FG%</div>
         </div>
       </div>
+      ${(() => {
+        if (p.currentTeam === null) return `<div class="current-team blazers"><span class="dot blazers"></span>Portland Trail Blazers</div>`;
+        if (p.currentTeam === 'Retired') return `<div class="current-team retired"><span class="dot retired"></span>Retired</div>`;
+        return `<div class="current-team other"><span class="dot other"></span>${p.currentTeam}</div>`;
+      })()}
       ${p.note ? `<div class="card-note">${p.note}</div>` : ''}
     </div>`;
   }).join('');
