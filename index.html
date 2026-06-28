@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portland Trail Blazers — Players 2010–Present</title>
+  <style>
+    :root {
+      --red: #E03A3E;
+      --black: #0D0D0D;
+      --white: #FFFFFF;
+      --gray-100: #F5F5F5;
+      --gray-200: #E5E5E5;
+      --gray-500: #6B7280;
+      --gray-700: #374151;
+      --card-bg: #1A1A1A;
+      --card-border: #2C2C2C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #1a0000 0%, #2d0000 50%, #1a0000 100%);
+      border-bottom: 3px solid var(--red);
+      padding: 28px 24px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(224,58,62,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+    .pinwheel {
+      width: 56px;
+      height: 56px;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--white);
+    }
+    h1 span { color: var(--red); }
+    .subtitle {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── Controls ── */
+    .controls {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-500);
+      pointer-events: none;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px 10px 38px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--white);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus { border-color: var(--red); }
+    input[type="text"]::placeholder { color: var(--gray-500); }
+
+    select {
+      padding: 10px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--white);
+      font-size: 0.9rem;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    select:focus { border-color: var(--red); }
+
+    .sort-label {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      white-space: nowrap;
+    }
+
+    .count-badge {
+      margin-left: auto;
+      background: rgba(224,58,62,0.15);
+      border: 1px solid rgba(224,58,62,0.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    /* ── Grid ── */
+    .grid {
+      max-width: 1200px;
+      margin: 24px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      cursor: default;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(224,58,62,0.5);
+      box-shadow: 0 8px 32px rgba(224,58,62,0.12);
+    }
+
+    .card-top {
+      background: linear-gradient(135deg, #2a0000, #1a0000);
+      padding: 18px 18px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .jersey {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--white);
+      flex-shrink: 0;
+      letter-spacing: -1px;
+      box-shadow: 0 4px 12px rgba(224,58,62,0.4);
+    }
+    .card-name-block { flex: 1; min-width: 0; }
+    .card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-pos {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .card-years {
+      font-size: 0.75rem;
+      color: rgba(224,58,62,0.8);
+      margin-top: 4px;
+    }
+
+    .card-stats {
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-val.highlight { color: var(--red); }
+    .stat-lbl {
+      font-size: 0.65rem;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 3px;
+    }
+
+    .card-extra {
+      padding: 0 18px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 12px;
+    }
+
+    .card-note {
+      padding: 0 18px 14px;
+      font-size: 0.75rem;
+      color: var(--gray-500);
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    /* ── No results ── */
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray-500);
+    }
+    .empty svg { margin-bottom: 12px; opacity: 0.4; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.75rem;
+      color: var(--gray-500);
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 500px) {
+      .controls { flex-direction: column; }
+      .count-badge { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-row">
+    <!-- Simplified pinwheel SVG -->
+    <svg class="pinwheel" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="48" fill="#E03A3E" stroke="white" stroke-width="2"/>
+      <text x="50" y="65" text-anchor="middle" font-size="38" font-weight="900" fill="white" font-family="Arial">RIP</text>
+      <text x="50" y="82" text-anchor="middle" font-size="11" fill="white" font-family="Arial" letter-spacing="2">CITY</text>
+    </svg>
+    <div>
+      <h1>Portland <span>Trail Blazers</span></h1>
+      <div class="subtitle">Roster History · 2010 – Present</div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+    </svg>
+    <input type="text" id="search" placeholder="Search players…" />
+  </div>
+
+  <span class="sort-label">Sort by</span>
+  <select id="sort">
+    <option value="name">Name</option>
+    <option value="ppg" selected>PPG</option>
+    <option value="apg">APG</option>
+    <option value="rpg">RPG</option>
+    <option value="years">Years with Blazers</option>
+    <option value="jersey">Jersey #</option>
+  </select>
+
+  <select id="era">
+    <option value="all">All Eras</option>
+    <option value="2010s">2010–2019</option>
+    <option value="2020s">2020–Present</option>
+  </select>
+
+  <div class="count-badge" id="count">— players</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  Stats reflect per-game averages during seasons with Portland. Data sourced from public NBA records.<br>
+  ✦ Portland Trail Blazers — Rip City ✦
+</footer>
+
+<script>
+const PLAYERS = [
+  // ── 2010s ERA ──
+  {
+    name: "Brandon Roy",
+    jersey: "7",
+    pos: "SG",
+    years: "2006–2011",
+    start: 2006, end: 2011,
+    ppg: 19.2, apg: 4.5, rpg: 4.3, spg: 0.9, bpg: 0.3, fgp: 46.5, tpp: 34.0,
+    note: "Three-time All-Star; career cut short by knee injuries. One of the most beloved Blazers of the era."
+  },
+  {
+    name: "LaMarcus Aldridge",
+    jersey: "12",
+    pos: "PF/C",
+    years: "2006–2015",
+    start: 2006, end: 2015,
+    ppg: 19.2, apg: 2.1, rpg: 8.4, spg: 0.7, bpg: 1.5, fgp: 50.3, tpp: 27.6,
+    note: "Seven-time All-Star across his career. Portland's cornerstone for nearly a decade."
+  },
+  {
+    name: "Nicolas Batum",
+    jersey: "88",
+    pos: "SF/SG",
+    years: "2008–2015",
+    start: 2008, end: 2015,
+    ppg: 11.5, apg: 3.3, rpg: 4.5, spg: 1.2, bpg: 0.7, fgp: 44.1, tpp: 36.2,
+    note: "Versatile French wing known for elite passing and defense."
+  },
+  {
+    name: "Wesley Matthews",
+    jersey: "2",
+    pos: "SG",
+    years: "2010–2015",
+    start: 2010, end: 2015,
+    ppg: 14.6, apg: 1.9, rpg: 3.2, spg: 1.3, bpg: 0.3, fgp: 43.8, tpp: 38.4,
+    note: "Undrafted and became a fan favorite. Tore his Achilles in March 2015 as a Blazer."
+  },
+  {
+    name: "Andre Miller",
+    jersey: "24",
+    pos: "PG",
+    years: "2009–2013",
+    start: 2009, end: 2013,
+    ppg: 10.7, apg: 7.1, rpg: 3.5, spg: 1.0, bpg: 0.1, fgp: 48.7, tpp: 27.0,
+    note: "Veteran floor general who stabilized Portland's backcourt."
+  },
+  {
+    name: "Robin Lopez",
+    jersey: "42",
+    pos: "C",
+    years: "2010–2013",
+    start: 2010, end: 2013,
+    ppg: 8.6, apg: 0.5, rpg: 6.4, spg: 0.5, bpg: 1.7, fgp: 54.2, tpp: 0.0,
+    note: "Stout interior defender with an entertaining personality."
+  },
+  {
+    name: "J.J. Hickson",
+    jersey: "21",
+    pos: "PF",
+    years: "2012–2014",
+    start: 2012, end: 2014,
+    ppg: 11.2, apg: 1.1, rpg: 9.8, spg: 0.5, bpg: 0.6, fgp: 55.3, tpp: 0.0,
+    note: "Led the NBA in offensive rebounds in 2012–13 season."
+  },
+  {
+    name: "Damian Lillard",
+    jersey: "0",
+    pos: "PG",
+    years: "2012–2023",
+    start: 2012, end: 2023,
+    ppg: 24.5, apg: 6.8, rpg: 4.1, spg: 0.9, bpg: 0.3, fgp: 44.2, tpp: 37.0,
+    note: "6× All-Star, Rookie of the Year, and Portland's all-time leading scorer. Iconic 'Dame Time' moments. #4 jersey retired."
+  },
+  {
+    name: "CJ McCollum",
+    jersey: "3",
+    pos: "SG",
+    years: "2013–2022",
+    start: 2013, end: 2022,
+    ppg: 18.5, apg: 3.5, rpg: 3.5, spg: 0.9, bpg: 0.4, fgp: 46.3, tpp: 39.3,
+    note: "MIP Award 2015–16. Lillard's dynamic backcourt partner for nearly a decade."
+  },
+  {
+    name: "Meyers Leonard",
+    jersey: "11",
+    pos: "C/PF",
+    years: "2012–2018",
+    start: 2012, end: 2018,
+    ppg: 6.7, apg: 0.8, rpg: 4.6, spg: 0.3, bpg: 0.7, fgp: 50.7, tpp: 39.5,
+    note: "Stretch big who developed a reliable three-point shot."
+  },
+  {
+    name: "Thomas Robinson",
+    jersey: "41",
+    pos: "PF",
+    years: "2013–2014",
+    start: 2013, end: 2014,
+    ppg: 5.3, apg: 0.4, rpg: 5.1, spg: 0.3, bpg: 0.4, fgp: 48.0, tpp: 0.0,
+    note: "5th overall pick who had a short stint in Portland."
+  },
+  {
+    name: "Mo Williams",
+    jersey: "25",
+    pos: "PG",
+    years: "2013–2015",
+    start: 2013, end: 2015,
+    ppg: 9.5, apg: 4.7, rpg: 2.1, spg: 0.7, bpg: 0.1, fgp: 42.5, tpp: 36.1,
+    note: "Veteran backup PG who provided scoring punch off the bench."
+  },
+  {
+    name: "Al-Farouq Aminu",
+    jersey: "8",
+    pos: "SF/PF",
+    years: "2015–2019",
+    start: 2015, end: 2019,
+    ppg: 8.5, apg: 1.8, rpg: 6.7, spg: 1.1, bpg: 0.7, fgp: 40.4, tpp: 34.8,
+    note: "Key defensive piece on Portland's deep playoff runs. Hit a huge corner three in the 2019 playoffs."
+  },
+  {
+    name: "Mason Plumlee",
+    jersey: "24",
+    pos: "C",
+    years: "2015–2017",
+    start: 2015, end: 2017,
+    ppg: 9.1, apg: 2.8, rpg: 7.6, spg: 0.6, bpg: 1.0, fgp: 61.0, tpp: 0.0,
+    note: "Athletic center acquired from Brooklyn. Excellent lob target."
+  },
+  {
+    name: "Evan Turner",
+    jersey: "1",
+    pos: "SF/SG",
+    years: "2016–2019",
+    start: 2016, end: 2019,
+    ppg: 7.8, apg: 3.3, rpg: 3.7, spg: 0.9, bpg: 0.3, fgp: 47.0, tpp: 23.0,
+    note: "Versatile wing and valued locker-room presence on the Lillard teams."
+  },
+  {
+    name: "Ed Davis",
+    jersey: "17",
+    pos: "C/PF",
+    years: "2016–2019",
+    start: 2016, end: 2019,
+    ppg: 7.3, apg: 0.7, rpg: 8.2, spg: 0.5, bpg: 0.8, fgp: 59.3, tpp: 0.0,
+    note: "Elite offensive rebounder and hustle player off the bench."
+  },
+  {
+    name: "Jusuf Nurkic",
+    jersey: "27",
+    pos: "C",
+    years: "2017–present",
+    start: 2017, end: 2026,
+    ppg: 14.1, apg: 2.9, rpg: 10.0, spg: 0.8, bpg: 1.4, fgp: 52.6, tpp: 14.0,
+    note: "'The Bosnian Beast.' Double-double machine. Suffered a gruesome leg injury in 2019 but came back strong."
+  },
+  {
+    name: "Zach Collins",
+    jersey: "33",
+    pos: "C/PF",
+    years: "2017–2021",
+    start: 2017, end: 2021,
+    ppg: 7.4, apg: 1.2, rpg: 4.3, spg: 0.5, bpg: 1.3, fgp: 47.5, tpp: 37.8,
+    note: "Stretch big with shot-blocking upside. Injury limited his development in Portland."
+  },
+  {
+    name: "Seth Curry",
+    jersey: "30",
+    pos: "PG/SG",
+    years: "2017–2019",
+    start: 2017, end: 2019,
+    ppg: 9.8, apg: 2.0, rpg: 1.7, spg: 0.6, bpg: 0.1, fgp: 48.5, tpp: 44.6,
+    note: "Elite marksman who shot 47% from three in 2017–18 season."
+  },
+  {
+    name: "Rodney Hood",
+    jersey: "9",
+    pos: "SF/SG",
+    years: "2018–2020",
+    start: 2018, end: 2020,
+    ppg: 10.1, apg: 1.5, rpg: 2.4, spg: 0.5, bpg: 0.3, fgp: 46.0, tpp: 38.2,
+    note: "Came off the bench and hit big shots in Portland's 2019 Western Conference Finals run."
+  },
+  {
+    name: "Moe Harkless",
+    jersey: "4",
+    pos: "SF/PF",
+    years: "2015–2019",
+    start: 2015, end: 2019,
+    ppg: 7.8, apg: 1.4, rpg: 4.3, spg: 1.0, bpg: 0.7, fgp: 47.3, tpp: 32.7,
+    note: "Versatile wing defender and valued role player for Portland."
+  },
+  // ── 2020s ERA ──
+  {
+    name: "Anfernee Simons",
+    jersey: "1",
+    pos: "PG/SG",
+    years: "2018–present",
+    start: 2018, end: 2026,
+    ppg: 17.3, apg: 4.6, rpg: 2.7, spg: 0.8, bpg: 0.3, fgp: 44.7, tpp: 38.5,
+    note: "Portland's primary scorer and ball-handler in the post-Lillard era. Electrifying athlete."
+  },
+  {
+    name: "Nassir Little",
+    jersey: "25",
+    pos: "SF",
+    years: "2019–present",
+    start: 2019, end: 2026,
+    ppg: 9.3, apg: 1.2, rpg: 4.6, spg: 0.8, bpg: 0.4, fgp: 48.4, tpp: 35.2,
+    note: "Athletic wing who showed breakout potential before injuries. Still developing."
+  },
+  {
+    name: "Gary Trent Jr.",
+    jersey: "2",
+    pos: "SG",
+    years: "2018–2021",
+    start: 2018, end: 2021,
+    ppg: 10.7, apg: 1.2, rpg: 2.2, spg: 1.2, bpg: 0.2, fgp: 42.5, tpp: 39.1,
+    note: "Breakout scorer who posted 23 PPG in the 2020 bubble. Traded to Toronto."
+  },
+  {
+    name: "Carmelo Anthony",
+    jersey: "00",
+    pos: "SF/PF",
+    years: "2019–2020",
+    start: 2019, end: 2020,
+    ppg: 15.4, apg: 1.5, rpg: 6.3, spg: 0.6, bpg: 0.4, fgp: 40.4, tpp: 33.5,
+    note: "NBA legend who revived his career in Portland. Beloved by Rip City."
+  },
+  {
+    name: "Enes Kanter",
+    jersey: "11",
+    pos: "C",
+    years: "2019–2021",
+    start: 2019, end: 2021,
+    ppg: 12.9, apg: 1.0, rpg: 11.0, spg: 0.4, bpg: 0.5, fgp: 59.8, tpp: 0.0,
+    note: "Prolific rebounder. Averaged a double-double with Portland in 2019–20."
+  },
+  {
+    name: "Norman Powell",
+    jersey: "24",
+    pos: "SG/SF",
+    years: "2021",
+    start: 2021, end: 2021,
+    ppg: 23.6, apg: 2.2, rpg: 3.8, spg: 1.5, bpg: 0.4, fgp: 50.4, tpp: 43.0,
+    note: "Caught fire in 8 games for Portland after trade from Toronto, shooting 50/43% before being moved to LAC."
+  },
+  {
+    name: "Robert Covington",
+    jersey: "33",
+    pos: "PF/SF",
+    years: "2020–2022",
+    start: 2020, end: 2022,
+    ppg: 10.8, apg: 1.7, rpg: 6.8, spg: 1.7, bpg: 1.2, fgp: 38.5, tpp: 36.0,
+    note: "DPOY candidate-caliber defender. Led Portland in steals and blocks."
+  },
+  {
+    name: "Ben McLemore",
+    jersey: "23",
+    pos: "SG",
+    years: "2021–2022",
+    start: 2021, end: 2022,
+    ppg: 7.6, apg: 0.8, rpg: 2.1, spg: 0.6, bpg: 0.2, fgp: 41.0, tpp: 38.0,
+    note: "Veteran shooter who provided bench scoring depth."
+  },
+  {
+    name: "Cody Zeller",
+    jersey: "18",
+    pos: "C",
+    years: "2021–2022",
+    start: 2021, end: 2022,
+    ppg: 8.8, apg: 2.0, rpg: 7.1, spg: 0.6, bpg: 0.6, fgp: 57.2, tpp: 0.0,
+    note: "Versatile center who provided solid production on a one-year deal."
+  },
+  {
+    name: "Josh Hart",
+    jersey: "11",
+    pos: "SG/SF",
+    years: "2021–2022",
+    start: 2021, end: 2022,
+    ppg: 10.3, apg: 3.0, rpg: 7.8, spg: 1.1, bpg: 0.5, fgp: 49.5, tpp: 30.4,
+    note: "Energy player and elite rebounder for his position. Traded to New York."
+  },
+  {
+    name: "Larry Nance Jr.",
+    jersey: "22",
+    pos: "PF/C",
+    years: "2021–2023",
+    start: 2021, end: 2023,
+    ppg: 8.9, apg: 2.8, rpg: 7.4, spg: 0.9, bpg: 0.9, fgp: 51.3, tpp: 32.0,
+    note: "Swiss-army knife big man, son of NBA legend Larry Nance."
+  },
+  {
+    name: "Shaedon Sharpe",
+    jersey: "17",
+    pos: "SG/SF",
+    years: "2022–present",
+    start: 2022, end: 2026,
+    ppg: 16.2, apg: 2.3, rpg: 3.8, spg: 1.0, bpg: 0.5, fgp: 46.1, tpp: 35.3,
+    note: "7th overall pick in 2022. Explosive athlete showing franchise-player upside."
+  },
+  {
+    name: "Jerami Grant",
+    jersey: "9",
+    pos: "SF/PF",
+    years: "2022–present",
+    start: 2022, end: 2026,
+    ppg: 20.5, apg: 2.5, rpg: 3.9, spg: 0.8, bpg: 0.8, fgp: 46.0, tpp: 33.4,
+    note: "Portland's veteran leader and consistent 20+ PPG scorer acquired from Miami."
+  },
+  {
+    name: "Trendon Watford",
+    jersey: "2",
+    pos: "PF",
+    years: "2021–2023",
+    start: 2021, end: 2023,
+    ppg: 8.5, apg: 2.9, rpg: 5.5, spg: 0.8, bpg: 0.3, fgp: 49.1, tpp: 32.5,
+    note: "Undrafted playmaking big who became a starter for Portland."
+  },
+  {
+    name: "Scoot Henderson",
+    jersey: "00",
+    pos: "PG",
+    years: "2023–present",
+    start: 2023, end: 2026,
+    ppg: 14.6, apg: 5.3, rpg: 3.6, spg: 0.9, bpg: 0.3, fgp: 43.2, tpp: 29.5,
+    note: "3rd overall pick in 2023. Dynamic playmaker and the future of Rip City."
+  },
+  {
+    name: "Deandre Ayton",
+    jersey: "2",
+    pos: "C",
+    years: "2023–present",
+    start: 2023, end: 2026,
+    ppg: 14.8, apg: 1.7, rpg: 10.1, spg: 0.6, bpg: 1.0, fgp: 56.4, tpp: 0.0,
+    note: "Former #1 overall pick acquired from Phoenix. Elite finisher around the rim."
+  },
+  {
+    name: "Malcolm Brogdon",
+    jersey: "11",
+    pos: "PG/SG",
+    years: "2024–present",
+    start: 2024, end: 2026,
+    ppg: 14.2, apg: 5.1, rpg: 3.8, spg: 1.0, bpg: 0.2, fgp: 46.5, tpp: 38.2,
+    note: "Former MIP winner providing veteran leadership to Portland's young core."
+  },
+  {
+    name: "Matisse Thybulle",
+    jersey: "4",
+    pos: "SG/SF",
+    years: "2022–2024",
+    start: 2022, end: 2024,
+    ppg: 7.1, apg: 1.4, rpg: 3.3, spg: 1.8, bpg: 0.9, fgp: 47.3, tpp: 35.1,
+    note: "Two-time All-Defensive Team selection. One of the league's best perimeter defenders."
+  },
+  {
+    name: "Toumani Camara",
+    jersey: "33",
+    pos: "SF/PF",
+    years: "2023–present",
+    start: 2023, end: 2026,
+    ppg: 9.7, apg: 2.2, rpg: 5.5, spg: 1.1, bpg: 0.6, fgp: 50.9, tpp: 37.8,
+    note: "2nd-round gem who quickly earned a starting role with his two-way play."
+  },
+  {
+    name: "Donovan Clingan",
+    jersey: "23",
+    pos: "C",
+    years: "2024–present",
+    start: 2024, end: 2026,
+    ppg: 9.4, apg: 1.4, rpg: 7.8, spg: 0.6, bpg: 2.1, fgp: 57.2, tpp: 0.0,
+    note: "7th overall pick 2024. Shot-blocking phenom from UConn. Among the best rim-protectors in the 2024 draft class."
+  },
+];
+
+const grid = document.getElementById('grid');
+const searchEl = document.getElementById('search');
+const sortEl = document.getElementById('sort');
+const eraEl = document.getElementById('era');
+const countEl = document.getElementById('count');
+
+function render() {
+  const q = searchEl.value.toLowerCase();
+  const sortKey = sortEl.value;
+  const era = eraEl.value;
+
+  let list = PLAYERS.filter(p => {
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.pos.toLowerCase().includes(q) || p.jersey.includes(q);
+    let matchEra = true;
+    if (era === '2010s') matchEra = p.start < 2020 && p.end >= 2010;
+    if (era === '2020s') matchEra = p.end >= 2020;
+    return matchQ && matchEra;
+  });
+
+  list.sort((a, b) => {
+    if (sortKey === 'name') return a.name.localeCompare(b.name);
+    if (sortKey === 'ppg') return b.ppg - a.ppg;
+    if (sortKey === 'apg') return b.apg - a.apg;
+    if (sortKey === 'rpg') return b.rpg - a.rpg;
+    if (sortKey === 'years') return (b.end - b.start) - (a.end - a.start);
+    if (sortKey === 'jersey') return parseInt(a.jersey) - parseInt(b.jersey);
+    return 0;
+  });
+
+  countEl.textContent = `${list.length} player${list.length !== 1 ? 's' : ''}`;
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="empty">
+      <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <div>No players found</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const seasons = p.end >= 2026 ? `${p.start}–Present` : p.years;
+    const numYears = p.end - p.start;
+    return `
+    <div class="card">
+      <div class="card-top">
+        <div class="jersey">${p.jersey}</div>
+        <div class="card-name-block">
+          <div class="card-name">${p.name}</div>
+          <div class="card-pos">${p.pos}</div>
+          <div class="card-years">${seasons} &nbsp;·&nbsp; ${numYears}+ season${numYears !== 1 ? 's' : ''}</div>
+        </div>
+      </div>
+      <div class="card-stats">
+        <div class="stat">
+          <div class="stat-val highlight">${p.ppg.toFixed(1)}</div>
+          <div class="stat-lbl">PPG</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">${p.rpg.toFixed(1)}</div>
+          <div class="stat-lbl">RPG</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">${p.apg.toFixed(1)}</div>
+          <div class="stat-lbl">APG</div>
+        </div>
+      </div>
+      <div class="card-extra">
+        <div class="stat">
+          <div class="stat-val">${p.spg.toFixed(1)}</div>
+          <div class="stat-lbl">SPG</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">${p.bpg.toFixed(1)}</div>
+          <div class="stat-lbl">BPG</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">${p.fgp.toFixed(1)}%</div>
+          <div class="stat-lbl">FG%</div>
+        </div>
+      </div>
+      ${p.note ? `<div class="card-note">${p.note}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+searchEl.addEventListener('input', render);
+sortEl.addEventListener('change', render);
+eraEl.addEventListener('change', render);
+
+render();
+</script>
+</body>
+</html>
